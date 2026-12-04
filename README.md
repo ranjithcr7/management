@@ -20,9 +20,9 @@ Select a role, then enter its username and password. The students' register numb
 
 | Role | Name | Username | Password |
 | --- | --- | --- | --- |
-| Principal | Dr. S. Meena | `principal` | `1234` |
-| HOD (CSE) | Dr. R. Karthik | `hod.cse` | `1234` |
-| Staff (CSE) | Ms. Priya Sharma | `staff.priya` | `1234` |
+| Principal | Dr. S. Meena | `principal` | Shared privately by the project owner |
+| HOD (CSE) | Dr. R. Karthik | `hod.cse` | Shared privately by the project owner |
+| Staff (CSE) | Ms. Priya Sharma | `staff.priya` | Shared privately by the project owner |
 | Student | Any sample student | Register number, e.g. `1001` | Student name, e.g. `Rahul Kumar` (or `1234`) |
 
 > Passwords are checked in the browser only, which is not real security.
