@@ -16,16 +16,16 @@ Download the repository (**Code → Download ZIP**), extract it, and double-clic
 
 ## Demo logins
 
-Select a role on the login page. The username fills in automatically.
+Select a role, then enter its username and password. The students' register numbers are 1001 to 1500 and each student's password is their own name (1234 also works).
 
 | Role | Name | Username | Password |
 | --- | --- | --- | --- |
-| Principal | Dr. S. Meena | `principal` | Any password |
-| HOD (CSE) | Dr. R. Karthik | `hod.cse` | Any password |
-| Staff (CSE) | Ms. Priya Sharma | `staff.priya` | Any password |
-| Student | Rahul Kumar | `STU001` | Any password |
+| Principal | Dr. S. Meena | `principal` | `1234` |
+| HOD (CSE) | Dr. R. Karthik | `hod.cse` | `1234` |
+| Staff (CSE) | Ms. Priya Sharma | `staff.priya` | `1234` |
+| Student | Any sample student | Register number, e.g. `1001` | Student name, e.g. `Rahul Kumar` (or `1234`) |
 
-> The site does not check usernames or passwords. The selected role decides which portal opens.
+> Passwords are checked in the browser only, which is not real security.
 
 ## Features
 
@@ -45,7 +45,7 @@ Select a role on the login page. The username fills in automatically.
 | Fee risk analysis | ✔ | ✔ | | |
 | Reports and department report | ✔ | ✔ | | |
 | Export (CSV and PDF) | ✔ | ✔ | | Receipt and mark sheet |
-| Library, hostel, transport | ✔ | | | |
+| Library, hostel, transport (students linked to each) | ✔ | | | Own details |
 | Settings and backup | ✔ | | | |
 | Notifications | ✔ | ✔ | ✔ | ✔ |
 
@@ -77,7 +77,7 @@ Try it: as **Staff**, open Marks and submit Chemistry. As **HOD**, approve it. A
 | Marks | Internal out of 20, external out of 80 |
 | Pass | Total at least 50 (changeable in Settings) and external at least 28 |
 | Grades | O 91+, A+ 81+, A 71+, B+ 61+, B 56+, C below 56, RA for a fail |
-| Fee per student | ₹85,000 |
+| Fee per student | ₹45,000 (tuition ₹30,000, college transport ₹7,000, mess ₹8,000) |
 | Attendance | 75% minimum |
 | Fee risk score | Pending share × 60, plus 12 per late payment, capped at 95. High 50+, Medium 30+ |
 | Performance prediction | 80% published marks plus 20% attendance |
@@ -97,7 +97,7 @@ Fee risk and prediction are simple formulas, not machine learning.
 ```
 .
 ├── index.html       The whole website
-├── .github/         GitHub Pages deployment workflow
+├── .github/         Workflow that publishes the site on GitHub Pages
 ├── screenshots/     Images used in this README
 ├── .nojekyll        Tells GitHub Pages to serve files as they are
 └── README.md
