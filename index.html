@@ -176,6 +176,23 @@ main>.head h2::after{content:"";display:block;width:64px;height:3px;margin-top:6
 .pane .lcard{background:#0a1433a6;-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid #f0d98f99;border-radius:18px;box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffffff33}
 .pane .field{background:#ffffff1a;border-color:#f0d98f66}
 .pane .demo{background:#050c2499}
+/* AI chatbot */
+.chatfab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(135deg,#16234a,#070d20);color:var(--goldlt);box-shadow:0 12px 32px #0b153099,0 0 0 4px #c9a24b33;display:flex;align-items:center;justify-content:center;z-index:15;transition:transform .2s}
+.chatfab:hover{transform:translateY(-2px) scale(1.04)}.chatfab i{position:absolute;top:-4px;right:-4px;background:linear-gradient(135deg,#f0d98f,#c9a24b);color:#14100a;border-radius:9px;font:700 10px/16px Poppins,sans-serif;padding:0 6px;font-style:normal}
+.chat{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));background:#fffdf8;border:1px solid var(--gold);border-radius:18px;box-shadow:0 30px 80px #0b1530aa;display:flex;flex-direction:column;overflow:hidden;z-index:15}
+.chat>header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#16234a,#070d20);color:#fff}.chat>header div{flex:1;min-width:0;line-height:1.25}.chat>header strong{display:block;color:var(--goldlt);font-family:'Playfair Display',Georgia,serif;font-size:17px}.chat>header small{color:#cfc9b6}
+.chat>header button{background:none;border:0;color:var(--goldlt);font-size:24px;line-height:1;padding:4px 6px;border-radius:6px}.chat>header button:hover{background:#ffffff1f}
+.botav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f0d98f,#c9a24b);color:#14100a;display:flex;align-items:center;justify-content:center;flex:none}
+.chat .log{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:#f7f4ec}
+.chat .m{max-width:86%;padding:9px 13px;border-radius:14px;line-height:1.5;overflow-wrap:anywhere;font-size:13px}
+.chat .m.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}.chat .m.me{align-self:flex-end;background:linear-gradient(135deg,#16234a,#0b1530);color:#fff;border-bottom-right-radius:4px}
+.chat .typing{display:flex;gap:4px;padding:12px 14px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chat .chips{display:flex;gap:6px;padding:8px 12px;overflow-x:auto;background:#fffdf8;border-top:1px solid var(--line);flex:none}
+.chat .chips button{flex:none;border:1px solid #dcc588;background:var(--soft);color:#5c420a;border-radius:99px;padding:5px 12px;font-size:12px;white-space:nowrap}.chat .chips button:hover{background:#efe0b5}
+.chat .send{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line);background:#fffdf8;flex:none}.chat .send input{flex:1;height:40px}
+@media(max-width:520px){.chat{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100vw - 16px);height:calc(100vh - 80px)}}
+
 
 </style>
 </head>
@@ -194,7 +211,7 @@ const MENUS = {
  hod: ['dash','students','fees','marks','perf','risk','attend','reports','dept','export','notes'],
  staff: ['dash','students','marks','attend','perf','notes'],
  student: ['dash','fees','history','marksheet','predict','attend','profile','notes'] };
-const P = { profileTie:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-9 16-9 16 0M11 15l-1 4 2 2 2-2-1-4', cap:'M1 9l11-5 11 5-11 5zM6 12v5c3 3 9 3 12 0v-5M23 9v7', lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', login:'M14 4h6v16h-6M3 12h11M10 8l4 4-4 4', home:'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10', users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-8 14-8 14 0M17 4a4 4 0 0 1 0 7M18 15c3 .5 4 3 4 6', rupee:'M6 4h12M6 9h12M6 4c9 0 9 10 0 10l9 7', clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l4 2', edit:'M4 20h4L20 8l-4-4L4 16zM14 6l4 4', file:'M6 3h9l4 4v14H6zM9 12h7M9 16h7', spark:'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', warn:'M12 3 2 21h20zM12 10v5M12 18v.5', chart:'M4 20V10M10 20V4M16 20v-7M22 20H2', pie:'M12 3a9 9 0 1 0 9 9h-9z M15 3a7 7 0 0 1 6 6h-6z', trend:'M3 17l6-6 4 4 8-9M15 6h6v6', check:'M4 5h16v16H4zM8 2v5M16 2v5M8 14l3 3 5-6', user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-9 16-9 16 0', bell:'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4', book:'M4 4c4-2 6 0 8 1 2-1 4-3 8-1v15c-4-2-6 0-8 1-2-1-4-3-8-1zM12 5v15', bed:'M3 19V5M3 15h18v4M7 11h5v4M12 9h6a3 3 0 0 1 3 3v3', bus:'M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3', down:'M12 3v12M7 10l5 5 5-5M4 21h16', gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', out:'M10 4H4v16h6M14 8l4 4-4 4M8 12h10' };
+const P = { spark:'M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2zM19 3v4M17 5h4M5 17v4M3 19h4', refresh:'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7', profileTie:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-9 16-9 16 0M11 15l-1 4 2 2 2-2-1-4', cap:'M1 9l11-5 11 5-11 5zM6 12v5c3 3 9 3 12 0v-5M23 9v7', lock:'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4M12 15v2', eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', login:'M14 4h6v16h-6M3 12h11M10 8l4 4-4 4', home:'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10', users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M2 21c0-8 14-8 14 0M17 4a4 4 0 0 1 0 7M18 15c3 .5 4 3 4 6', rupee:'M6 4h12M6 9h12M6 4c9 0 9 10 0 10l9 7', clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 7v5l4 2', edit:'M4 20h4L20 8l-4-4L4 16zM14 6l4 4', file:'M6 3h9l4 4v14H6zM9 12h7M9 16h7', spark:'M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z', warn:'M12 3 2 21h20zM12 10v5M12 18v.5', chart:'M4 20V10M10 20V4M16 20v-7M22 20H2', pie:'M12 3a9 9 0 1 0 9 9h-9z M15 3a7 7 0 0 1 6 6h-6z', trend:'M3 17l6-6 4 4 8-9M15 6h6v6', check:'M4 5h16v16H4zM8 2v5M16 2v5M8 14l3 3 5-6', user:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-9 16-9 16 0', bell:'M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4', book:'M4 4c4-2 6 0 8 1 2-1 4-3 8-1v15c-4-2-6 0-8 1-2-1-4-3-8-1zM12 5v15', bed:'M3 19V5M3 15h18v4M7 11h5v4M12 9h6a3 3 0 0 1 3 3v3', bus:'M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3', down:'M12 3v12M7 10l5 5 5-5M4 21h16', gear:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', out:'M10 4H4v16h6M14 8l4 4-4 4M8 12h10' };
 const icon = (n, s) => `<svg width="${s || 20}" height="${s || 20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const shield = (s) => `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset="1" stop-color="#b98a2e"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="#0b1a4a" stroke="url(#lg1)" stroke-width="3"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e8c874" stroke-width=".8" stroke-dasharray="1.5 2.5"/><path d="M32 13 12 22l20 9 20-9z" fill="url(#lg1)"/><path d="M20 27v8c0 3 5 6 12 6s12-3 12-6v-8l-12 5.400z" fill="#e8c874"/><path d="M52 23v11" stroke="#e8c874" stroke-width="2" stroke-linecap="round"/><circle cx="52" cy="36" r="2" fill="#e8c874"/><path d="M14 47c6-3 12-3 18 1 6-4 12-4 18-1v5c-6-3-12-3-18 1-6-4-12-4-18-1z" fill="url(#lg1)"/></svg>`;
 
@@ -391,13 +408,103 @@ function login() {
  const ic = { principal: 'user', hod: 'profileTie', staff: 'users', student: 'cap' };
  return `<div class="login"><div class="photo" role="img" aria-label="College building and lawn"></div><div class="pane">${shield(66)}<h1 class="title">${esc(D.settings.college)}</h1><p class="welcome">Welcome to the Portal</p><div class="lcard"><form class="lform" id="loginForm"><h2>Login to Your Account</h2><h3 class="center">Select Role</h3><div class="tiles" role="group" aria-label="Select role">${Object.keys(ROLES).map((r) => `<button type="button" aria-pressed="${U.role === r}" data-act="role" data-arg="${r}">${icon(ic[r], 30)}<span>${ROLES[r]}</span></button>`).join('')}</div><div class="field">${icon('user')}<input id="user" data-ui="user" value="${esc(U.user)}" placeholder="${U.role === 'student' ? 'Register number, e.g. 1001' : 'Username / Employee ID'}" aria-label="Username"></div><div class="field">${icon('lock')}<input id="pass" data-ui="pass" type="${U.show ? 'text' : 'password'}" value="${esc(U.pass || '')}" placeholder="${U.role === 'student' ? 'Student name' : 'Password'}" aria-label="Password"><button type="button" class="eye" data-act="show" aria-label="Show or hide password" aria-pressed="${!!U.show}">${icon('eye')}</button></div><button type="submit" class="btn">LOGIN</button><button type="button" class="link" data-act="forgot">Forgot Password?</button></form><p class="demo">*Student demo project, not an official college website.*</p></div></div></div>`;
 }
+/* ---- CampusAI: college chatbot. Answers from the live data, limited to what the logged-in role may see. ---- */
+let sampler = null;
+const CHAT = { open: false, busy: false, msgs: [] };
+const visible = (s) => U.role === 'student' ? s.id === me().id : U.role === 'principal' || s.dept === 'CSE';
+const scopeList = () => D.students.filter(visible);
+const canFees = () => U.role !== 'staff';
+const firstName = () => U.role === 'student' ? me().name.split(' ')[0] : NAMES[U.role];
+const feeLine = (s) => s.name + ' (' + s.id + '): paid ' + money(s.paid) + ' of ' + money(s.total) + ', pending ' + money(s.total - s.paid) + ' (' + feeState(s) + ').';
+const attLine = (s) => s.att + '% attendance' + (s.days ? ' (' + s.pres + ' of ' + s.days + ' days present)' : '') + ', ' + (s.att >= 75 ? 'above' : 'below') + ' the 75% minimum.';
+const marksLines = (s, all) => SUB.map((x) => { const st = D.status[s.dept + x], g = grade(s.marks[x]); if (!all && st !== 'Published') return x + ': not published yet (' + st + ')'; return g ? x + ': ' + g.t + '/100, grade ' + g.g + (g.pass ? '' : ' (fail)') : x + ': not entered yet'; }).join('\n');
+const facLines = (s) => 'Hostel: ' + (s.hostel ? 'room ' + s.hostel + ', block ' + s.hostel[0] : 'not allotted') + '\nTransport: ' + (s.route || 'not using') + '\nLibrary: ' + (s.books.length ? s.books.join(', ') : 'no books issued');
+const topN = (arr, n) => arr.slice(0, n);
+const HOW = [
+ [/(add|record|enter|make|take).*(payment|fee)|how.*pay/, () => U.role === 'student' ? 'To pay: open **Fees**, press **Pay Now**, enter the amount and choose a method. A receipt opens and you can download it as a PDF.' : U.role === 'principal' ? 'To record a payment: open **Fees**, press **+ Add Payment**, pick the student, enter the amount and method, then **Save Payment**. The receipt opens with today\'s date.' : 'Recording payments is done by the Principal. HOD can view fees and send reminders.'],
+ [/(mark|take|enter|save).*(attendance)|how.*attendance/, () => U.role === 'staff' ? 'To mark attendance: open **Attendance**, scroll to **Mark attendance for the day**, pick the date, press a name to mark that student absent, then **Save**.' : 'Attendance is entered by Staff, day by day. You can view the monthly report on the **Attendance** page.'],
+ [/(enter|add|update|submit|approve|publish|return).*(marks?|results?)|how.*marks?/, () => 'Marks flow: **Staff** enters marks and submits, the **HOD** approves or returns them, and the **Principal** publishes. Students see their mark sheet only after publishing.'],
+ [/(add|new|create).*(student|admission)/, () => U.role === 'principal' ? 'To add a student: open **Students**, press **+ Add Student**, fill in the name, register number and department, then **Save**.' : 'Adding students is done by the Principal.'],
+ [/(download|export|pdf|csv|report)/, () => U.role === 'student' ? 'Download your mark sheet from **Mark Sheet** and receipts from **Fees**.' : 'Open **Export** or **Reports** to download fees and marks as CSV or PDF.'],
+ [/(forgot|reset|change).*(password)|password/, () => 'I cannot share or change passwords. The Principal, HOD and Staff passwords are given privately by the project owner. Students sign in with their register number and their name.'],
+ [/(log ?out|sign ?out|log ?in|sign ?in)/, () => 'Use the **Logout** button at the bottom of the left menu. To sign in, pick your role, then enter your username and password.'],
+];
+function localAnswer(raw) {
+ const q = raw.toLowerCase().trim(), isS = U.role === 'student', S = (() => { const m = raw.match(/\b(1\d{3})\b/); if (m) return stu(m[1]) || undefined; const n = norm(raw); return D.students.find((s) => n.includes(norm(s.name))); })();
+ const has = (re) => re.test(q), sc = scopeList();
+ if (!q) return null;
+ if (has(/^(hi|hello|hey|hai|vanakkam|good (morning|afternoon|evening))\b/)) return 'Hello ' + firstName() + '! I am CampusAI. Ask me about ' + (isS ? 'your fees, marks, attendance, hostel, transport or library books.' : 'fees, marks, attendance, toppers, hostel, transport, library or how to use the portal.');
+ if (has(/^(help|what can you do|menu|commands)\b|what can you (do|answer)/)) return isS ? 'I can tell you:\n• your fees paid and pending\n• your marks and grades\n• your attendance\n• your hostel, transport and library details\n• how to pay or download a mark sheet' : 'I can tell you:\n• fees collected and pending, today\'s collection\n• who has pending fees\n• toppers and low attendance\n• student details by name or register number\n• hostel, transport and library counts\n• how to use any page';
+ if (has(/thank|thanks|ok thanks/)) return 'You are welcome!';
+  const kFee = has(/\b(fees?|pay|paid|due|pending|balance|owe|payment)\b/), kMarks = has(/\b(marks?|results?|grades?|scores?|pass|fail|cgpa|maths|physics|chemistry)\b/), kAtt = has(/\b(attendance|present|absent)\b/), kHos = has(/\b(hostel|room)\b/), kTr = has(/\b(bus|transport|route)\b/), kLib = has(/\b(library|books?)\b/);
+ const kAny = kFee || kMarks || kAtt || kHos || kTr || kLib, target = S || (isS && (kAny || has(/\b(my (profile|details|record)|about me|who am i)\b/)) ? me() : null);
+ const how = has(/\bhow\b|steps|guide|where|procedure|way to|password|^(add|enter|mark|record|submit|approve|publish|download|export)\b/) ? HOW.find((h) => h[0].test(q)) : null;
+ if (how && !(S && !isS && false)) return how[1]();
+ if (S && isS && S.id !== me().id) return 'For privacy I can only share your own details. Ask me about your own fees, marks, attendance or facilities.';
+ if (S && !isS && !visible(S)) return 'That student is outside your department. As ' + ROLES[U.role] + ' you can see only CSE students.';
+ if (target) {
+  const out = [];
+  if (kFee) out.push(canFees() ? feeLine(target) : 'Fee details are available to the Principal, HOD and students.');
+  if (kMarks) out.push(marksLines(target, !isS) + (isS ? '' : '\nOverall: ' + overall(target)));
+  if (kAtt) out.push(attLine(target));
+  if (kHos || kTr || kLib) out.push(facLines(target));
+  if (!out.length) out.push('**' + target.name + '** (' + target.id + ')\nDepartment: ' + target.dept + '\nAttendance: ' + attLine(target) + (canFees() ? '\nFees: ' + feeState(target) + ', pending ' + money(target.total - target.paid) : '') + '\n' + facLines(target));
+  return out.join('\n\n');
+ }
+ if (kFee && has(/breakdown|structure|tuition|mess|how much.*fee|fee amount|total fee/)) return 'The fee per student is ' + money(45000) + ': ' + FEEHEAD.map((f) => f[0] + ' ' + money(f[1])).join(', ') + '.';
+ if (isS) {
+  if (has(/department|course|branch/)) return 'Departments: ' + DEPTS.map((d) => d + ' (' + DNAME[d] + ')').join(', ') + '.';
+  const how2 = HOW.find((h) => h[0].test(q)); if (how2) return how2[1]();
+  if (kFee || kMarks || kAtt || kHos || kTr || kLib) return localAnswer('my ' + raw);
+  return null;
+ }
+ if (kFee && canFees()) {
+  const pend = sc.filter((s) => s.paid < s.total), billed = sum(sc.map((s) => s.total)), got = sum(sc.map((s) => s.paid)), ids = new Set(sc.map((s) => s.id));
+  if (has(/today/)) { const p = D.payments.filter((x) => ids.has(x.id) && x.date === today()); return 'Collected today (' + today() + '): ' + money(sum(p.map((x) => x.amount))) + ' from ' + p.length + ' payment' + (p.length === 1 ? '' : 's') + '.'; }
+  if (has(/who|list|defaulter|top|most|risk|names?/)) return 'Highest pending fees:\n' + topN(pend.sort((a, b) => (b.total - b.paid) - (a.total - a.paid)), 5).map((s) => '• ' + s.name + ' (' + s.id + '): ' + money(s.total - s.paid)).join('\n');
+  return 'Fees for ' + (U.role === 'principal' ? 'all departments' : 'CSE') + ': billed ' + money(billed) + ', collected ' + money(got) + ' (' + pct(got, billed) + '%), pending ' + money(billed - got) + '. ' + pend.length + ' of ' + sc.length + ' students still owe fees.';
+ }
+ if (kFee && !canFees()) return 'Fee details are available to the Principal, HOD and students.';
+ if (has(/topper|top students?|rank|best students?|highest (marks|score)/)) { const c = sc.filter((s) => scores(s).length === 3).sort((a, b) => score(b) - score(a)); return c.length ? 'Top students by average marks:\n' + topN(c, 5).map((s, i) => (i + 1) + '. ' + s.name + ' (' + s.id + ', ' + s.dept + '): ' + score(s)).join('\n') : 'No complete marks have been entered yet.'; }
+ if (kAtt) { const low = sc.filter((s) => s.att < 75).sort((a, b) => a.att - b.att); return 'Average attendance is ' + Math.round(avg(sc.map((s) => s.att))) + '%. ' + low.length + ' student' + (low.length === 1 ? ' is' : 's are') + ' below 75%.' + (low.length ? '\nLowest:\n' + topN(low, 5).map((s) => '• ' + s.name + ' (' + s.id + '): ' + s.att + '%').join('\n') : ''); }
+ if (has(/how many|count|number of|total students?|strength/) || has(/department|dept/)) { if (!(kHos || kTr || kLib)) return 'Students: ' + sc.length + '.\n' + DEPTS.filter((d) => sc.some((s) => s.dept === d)).map((d) => '• ' + d + ' (' + DNAME[d] + '): ' + sc.filter((s) => s.dept === d).length).join('\n'); }
+ if (kHos) { const h = sc.filter((s) => s.hostel); return h.length + ' students are in the hostel: Block A ' + h.filter((s) => s.hostel[0] === 'A').length + ', Block B ' + h.filter((s) => s.hostel[0] === 'B').length + '.'; }
+ if (kTr) { const t = sc.filter((s) => s.route); return t.length + ' students use college transport.\n' + D.routes.map((r) => '• ' + r[0] + ': ' + t.filter((s) => s.route === r[0]).length + ' students (' + r[3] + ')').join('\n'); }
+ if (kLib) { const i = sc.filter((s) => s.books.length); return i.length + ' students hold library books. Copies available: ' + D.books.map((b) => b[0] + ' ' + b[2]).join(', ') + '.'; }
+ if (kMarks || has(/status|approv|publish/)) return 'Marks status (CSE):\n' + SUB.map((x) => '• ' + x + ': ' + D.status['CSE' + x]).join('\n');
+ const how2 = HOW.find((h) => h[0].test(q)); if (how2) return how2[1]();
+ if (has(/college|portal|name of/)) return 'This is the ' + D.settings.college + ' for the year ' + D.settings.year + '.';
+ if (has(/today|date/)) return 'Today is ' + today() + '.';
+ return null;
+}
+function chatContext() {
+ const sc = scopeList(), t = sum(sc.map((s) => s.total)), p = sum(sc.map((s) => s.paid)), me0 = me();
+ return JSON.stringify({ viewerRole: ROLES[U.role], viewerName: U.role === 'student' ? me0.name : NAMES[U.role], today: today(), college: D.settings.college, visibleStudents: sc.length, departments: DEPTS.map((d) => [d, sc.filter((s) => s.dept === d).length]), fees: canFees() ? { billed: t, collected: p, pending: t - p } : 'not allowed for this role', avgAttendance: Math.round(avg(sc.map((s) => s.att))), marksStatusCSE: Object.fromEntries(SUB.map((x) => [x, D.status['CSE' + x]])), hostelStudents: sc.filter((s) => s.hostel).length, transportStudents: sc.filter((s) => s.route).length, booksIssued: sum(sc.map((s) => s.books.length)), ownRecord: U.role === 'student' ? { id: me0.id, dept: me0.dept, attendance: me0.att, feesPaid: me0.paid, feesTotal: me0.total, hostel: me0.hostel, route: me0.route, books: me0.books } : undefined });
+}
+const MORE = 'I could not find that in the college data. Try asking about ';
+const chatBot = (t) => { CHAT.msgs.push({ b: 1, t }); };
+function chatGreet() { chatBot('Hi ' + firstName() + '! I am **CampusAI**, your college assistant. ' + (U.role === 'student' ? 'Ask me about your fees, marks, attendance, hostel, transport or library books.' : 'Ask me about fees, marks, attendance, toppers, students, hostel, transport or library.')); }
+function chatAsk(t) {
+ t = String(t).trim(); if (!t || CHAT.busy) return;
+ CHAT.msgs.push({ t });
+ const a = localAnswer(t);
+ if (a) { chatBot(a); return; }
+ if (!sampler) { chatBot(MORE + (U.role === 'student' ? 'your fees, marks, attendance or facilities.' : 'fees, marks, attendance, toppers, hostel, transport or library.')); return; }
+ CHAT.busy = true;
+ const prompt = 'You are CampusAI, the assistant of a college management portal. Answer the question in at most 4 short sentences using ONLY the data below. The viewer is a ' + ROLES[U.role] + ' and may see only this data. If the answer is not in the data or is private to someone else, say you cannot share it and suggest what you can answer. Never invent numbers. Data: ' + chatContext() + '\nQuestion: ' + t;
+ Promise.resolve().then(() => sampler(prompt, { modelTier: 'quick', cache: false })).then((r) => chatBot(String((r && r.text) || '').slice(0, 900) || MORE + 'fees, marks or attendance.')).catch(() => chatBot(MORE + 'fees, marks, attendance or facilities.')).then(() => { CHAT.busy = false; render(); });
+}
+const CHIPS = { student: ['My fees', 'My marks', 'My attendance', 'My hostel and transport'], staff: ['Low attendance', 'Marks status', 'Toppers', 'How to mark attendance'], hod: ['Fees pending', 'Toppers', 'Low attendance', 'Marks status'], principal: ['Fees collected today', 'Who has pending fees', 'Toppers', 'Hostel count', 'Low attendance'] };
+const chatRich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+const chatUI = () => !U.logged ? '' : !CHAT.open ? `<button type="button" class="chatfab" data-act="chatToggle" aria-label="Open the AI College Chatbot">${icon('spark', 26)}<i>AI</i></button>` : `<section class="chat" aria-label="AI College Chatbot"><header><span class="botav">${icon('spark', 20)}</span><div><strong>CampusAI</strong><small>Intelligent College Chatbot</small></div><button type="button" data-act="chatClear" aria-label="Clear chat" title="Clear chat">${icon('refresh', 18)}</button><button type="button" data-act="chatToggle" aria-label="Close chat">&times;</button></header><div class="log" id="chatlog" aria-live="polite">${CHAT.msgs.map((m) => `<div class="m ${m.b ? 'bot' : 'me'}">${chatRich(m.t)}</div>`).join('')}${CHAT.busy ? '<div class="m bot typing" aria-label="Typing"><i></i><i></i><i></i></div>' : ''}</div><div class="chips">${CHIPS[U.role].map((c) => `<button type="button" data-act="chatQ" data-arg="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="send"><input id="chat-in" data-ui="chatText" value="${esc(U.chatText || '')}" placeholder="Ask about fees, marks, attendance..." aria-label="Message" autocomplete="off"><button type="button" class="btn" data-act="chatSend">Send</button></div></section>`;
 function render() {
  const a = document.activeElement, id = a && a.id, pos = id && typeof a.selectionStart === 'number' ? a.selectionStart : null;
  const sc = {}; root.querySelectorAll('.scroll,.nav').forEach((n) => { sc[n.id] = n.scrollLeft; });
  const veil = root.querySelector('.veil'), vy = veil ? veil.scrollTop : 0, name = U.role === 'student' ? esc(me().name) : NAMES[U.role];
- root.innerHTML = (!U.logged ? login() : `<div class="app"><aside class="side"><div class="logo">${shield(30)}</div><nav class="nav" id="nav" aria-label="Main menu">${MENUS[U.role].map((p) => `<button type="button" class="${U.page === p ? 'on' : ''}" data-act="go" data-arg="${p}">${icon(M[p][1])}<span>${M[p][0]}</span></button>`).join('')}<button type="button" data-act="logout">${icon('out')}<span>Logout</span></button></nav></aside><div class="wrap"><header class="bar"><span class="brand" style="display:flex;align-items:center;gap:10px;min-width:0">${shield(30)}<span>${esc(D.settings.college)}</span></span>${U.role === 'student' ? '' : '<input id="top" data-top placeholder="Search students, then press Enter" aria-label="Search students">'}<button type="button" class="bell" data-act="go" data-arg="notes" aria-label="Notifications">${icon('bell', 22)}<i>${notesFor().length}</i></button><div class="who"><span class="av">${initials(name.replace(/^(Dr|Ms)\. /, ''))}</span><div><strong>${name}</strong><br><span class="mut">${ROLES[U.role]}</span></div></div></header><main>${V[U.page]()}</main></div></div>`) + modal() + (U.toast ? `<div class="toast" role="status">${esc(U.toast)}</div>` : '');
+ root.innerHTML = (!U.logged ? login() : `<div class="app"><aside class="side"><div class="logo">${shield(30)}</div><nav class="nav" id="nav" aria-label="Main menu">${MENUS[U.role].map((p) => `<button type="button" class="${U.page === p ? 'on' : ''}" data-act="go" data-arg="${p}">${icon(M[p][1])}<span>${M[p][0]}</span></button>`).join('')}<button type="button" data-act="logout">${icon('out')}<span>Logout</span></button></nav></aside><div class="wrap"><header class="bar"><span class="brand" style="display:flex;align-items:center;gap:10px;min-width:0">${shield(30)}<span>${esc(D.settings.college)}</span></span>${U.role === 'student' ? '' : '<input id="top" data-top placeholder="Search students, then press Enter" aria-label="Search students">'}<button type="button" class="bell" data-act="go" data-arg="notes" aria-label="Notifications">${icon('bell', 22)}<i>${notesFor().length}</i></button><div class="who"><span class="av">${initials(name.replace(/^(Dr|Ms)\. /, ''))}</span><div><strong>${name}</strong><br><span class="mut">${ROLES[U.role]}</span></div></div></header><main>${V[U.page]()}</main></div></div>`) + modal() + chatUI() + (U.toast ? `<div class="toast" role="status">${esc(U.toast)}</div>` : '');
  for (const k in sc) { const n = document.getElementById(k); if (n) n.scrollLeft = sc[k]; }
  const v2 = root.querySelector('.veil'); if (v2) v2.scrollTop = vy;
+ const lg = document.getElementById('chatlog'); if (lg) lg.scrollTop = lg.scrollHeight;
  const f = id && document.getElementById(id);
  if (f) { f.focus({ preventScroll: true }); if (pos !== null) try { f.setSelectionRange(pos, pos); } catch (e) {} }
 }
@@ -432,7 +539,11 @@ const A = {
  role(r) { U.role = r; },
  show() { U.show = !U.show; },
  forgot() { toast('Ask the project owner for your demo password.'); },
- logout() { U.user = ''; U.pass = ''; U.logged = false; U.modal = null; U.toast = ''; },
+ chatToggle() { CHAT.open = !CHAT.open; if (CHAT.open && !CHAT.msgs.length) chatGreet(); },
+ chatClear() { CHAT.msgs = []; chatGreet(); },
+ chatQ(t) { chatAsk(t); },
+ chatSend() { const t = U.chatText || ''; U.chatText = ''; chatAsk(t); },
+ logout() { CHAT.msgs = []; CHAT.open = false; CHAT.busy = false; U.chatText = ''; U.user = ''; U.pass = ''; U.logged = false; U.modal = null; U.toast = ''; },
  go(p) { go(p); },
  set(a) { const i = a.indexOf(':'); U[a.slice(0, i)] = a.slice(i + 1); U.confirm = false; },
  close() { U.modal = null; },
@@ -481,10 +592,11 @@ const HASH = {"principal": "17dea6b212577864593a33ac94afdc25c09b2f833d67634d2304
 root.addEventListener('submit', async (e) => { e.preventDefault(); const role = U.role; let ok = false; try { const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(U.pass || '')); if (role === 'student') { const found = D.students.find((x) => norm(x.id) === norm(U.user) || norm(x.name) === norm(U.user)); ok = !!found && (norm(U.pass) === norm(found.name) || U.pass === '1234'); if (ok) U.sid = found.id; } else ok = U.user.trim().toLowerCase() === USERS[role].toLowerCase() && Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('') === HASH[role]; } catch (x) {} if (!ok || role !== U.role) { toast('Wrong username or password for ' + ROLES[U.role] + '.'); render(); return; } try { if (U.rem) localStorage.setItem('cms-remember', U.role); else localStorage.removeItem('cms-remember'); } catch (x) {} U.pass = ''; U.show = false; U.modal = null; U.logged = true; U.dept = 'All'; U.toast = ''; go('dash'); });
 root.addEventListener('input', (e) => { const d = e.target.dataset, v = e.target.value; if (d.set === 'q') { U.q = v; U.pg = {}; render(); } else if (d.form) U.form[d.form] = v; else if (d.cfg) D.settings[d.cfg] = v; else if (d.ui) { U[d.ui] = v; if (d.ui === 'attDate') render(); } });
 root.addEventListener('change', (e) => { const d = e.target.dataset; if (d.rem !== undefined) { U.rem = e.target.checked; return; } if (d.set && d.set !== 'q') { U[d.set] = e.target.value; U.pg = {}; render(); } else if (d.check) { U.sel[d.check] = e.target.checked; U.confirm = false; render(); } else if (U.modal === 'marks' && d.form === 'id') { U.form = marksForm(e.target.value); render(); } else if (d.cfg) save(); });
-root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.top !== undefined) { const q = e.target.value; go('students'); U.q = q; render(); } if (e.key === 'Escape' && U.modal) { U.modal = null; render(); } });
+root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.top !== undefined) { const q = e.target.value; go('students'); U.q = q; render(); } if (e.key === 'Enter' && e.target.id === 'chat-in') { A.chatSend(); render(); } if (e.key === 'Escape' && U.modal) { U.modal = null; render(); } });
 try { const r = localStorage.getItem('cms-remember'); if (ROLES[r]) { U.role = r; } } catch (e) {}
 render();
 if (window.claude && window.claude.use) window.claude.use('downloads').then((d) => { downloads = d; });
+if (window.claude && window.claude.use) window.claude.use('sample').then((x) => { sampler = x; }).catch(() => {});
 })();
 </script>
 </body>

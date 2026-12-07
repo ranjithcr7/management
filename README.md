@@ -48,11 +48,21 @@ Select a role, then enter its username and password. The students' register numb
 | Library, hostel, transport (students linked to each) | ✔ | | | Own details |
 | Settings and backup | ✔ | | | |
 | Notifications | ✔ | ✔ | ✔ | ✔ |
+| CampusAI chatbot | ✔ | ✔ | ✔ | ✔ |
+
+## CampusAI chatbot
+
+Every login has a chat button at the bottom right. CampusAI answers from the portal's own data and shows each role only what it may see: a student sees their own fees, marks, attendance, hostel, transport and library details; the HOD and Staff see CSE; the Principal sees all departments. It also explains how to use the pages. Staff cannot ask for fee details, and nobody can ask for passwords.
+
+The answers come from built-in rules, so the chatbot works offline on GitHub Pages. When the page is opened inside Claude, questions the rules cannot answer are passed to Claude with a summary of the data that role may see.
 
 ## Screenshots
 
 ### Principal dashboard
 ![Principal dashboard](screenshots/principal.png)
+
+### CampusAI chatbot
+![CampusAI chatbot](screenshots/chatbot.png)
 
 ### Student dashboard
 ![Student dashboard](screenshots/student.png)
