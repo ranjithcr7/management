@@ -177,8 +177,8 @@ main>.head h2::after{content:"";display:block;width:64px;height:3px;margin-top:6
 .pane .field{background:#ffffff1a;border-color:#f0d98f66}
 .pane .demo{background:#050c2499}
 /* AI chatbot */
-.chatfab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;border:1.5px solid var(--gold);background:linear-gradient(135deg,#16234a,#070d20);color:var(--goldlt);box-shadow:0 12px 32px #0b153099,0 0 0 4px #c9a24b33;display:flex;align-items:center;justify-content:center;z-index:15;transition:transform .2s}
-.chatfab:hover{transform:translateY(-2px) scale(1.04)}.chatfab i{position:absolute;top:-4px;right:-4px;background:linear-gradient(135deg,#f0d98f,#c9a24b);color:#14100a;border-radius:9px;font:700 10px/16px Poppins,sans-serif;padding:0 6px;font-style:normal}
+.chatfab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));height:54px;padding:0 20px 0 16px;gap:9px;font-weight:600;border-radius:99px;border:1.5px solid var(--gold);background:linear-gradient(135deg,#16234a,#070d20);color:var(--goldlt);box-shadow:0 12px 32px #0b153099,0 0 0 4px #c9a24b33;display:flex;align-items:center;justify-content:center;z-index:15;transition:transform .2s}
+.chatfab:hover{transform:translateY(-2px) scale(1.04)}.chatfab span{font-size:14px;letter-spacing:.2px}.chatfab i{position:absolute;top:-4px;right:-4px;background:linear-gradient(135deg,#f0d98f,#c9a24b);color:#14100a;border-radius:9px;font:700 10px/16px Poppins,sans-serif;padding:0 6px;font-style:normal}
 .chat{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100vw - 24px));height:min(580px,calc(100vh - 110px));background:#fffdf8;border:1px solid var(--gold);border-radius:18px;box-shadow:0 30px 80px #0b1530aa;display:flex;flex-direction:column;overflow:hidden;z-index:15}
 .chat>header{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(135deg,#16234a,#070d20);color:#fff}.chat>header div{flex:1;min-width:0;line-height:1.25}.chat>header strong{display:block;color:var(--goldlt);font-family:'Playfair Display',Georgia,serif;font-size:17px}.chat>header small{color:#cfc9b6}
 .chat>header button{background:none;border:0;color:var(--goldlt);font-size:24px;line-height:1;padding:4px 6px;border-radius:6px}.chat>header button:hover{background:#ffffff1f}
@@ -411,10 +411,11 @@ function login() {
 /* ---- CampusAI: college chatbot. Answers from the live data, limited to what the logged-in role may see. ---- */
 let sampler = null;
 const CHAT = { open: false, busy: false, msgs: [] };
+const guestChips = ['Departments', 'Fee structure', 'How to log in', 'Hostel and transport'];
 const visible = (s) => U.role === 'student' ? s.id === me().id : U.role === 'principal' || s.dept === 'CSE';
 const scopeList = () => D.students.filter(visible);
 const canFees = () => U.role !== 'staff';
-const firstName = () => U.role === 'student' ? me().name.split(' ')[0] : NAMES[U.role];
+const firstName = () => !U.logged ? 'there' : U.role === 'student' ? me().name.split(' ')[0] : NAMES[U.role];
 const feeLine = (s) => s.name + ' (' + s.id + '): paid ' + money(s.paid) + ' of ' + money(s.total) + ', pending ' + money(s.total - s.paid) + ' (' + feeState(s) + ').';
 const attLine = (s) => s.att + '% attendance' + (s.days ? ' (' + s.pres + ' of ' + s.days + ' days present)' : '') + ', ' + (s.att >= 75 ? 'above' : 'below') + ' the 75% minimum.';
 const marksLines = (s, all) => SUB.map((x) => { const st = D.status[s.dept + x], g = grade(s.marks[x]); if (!all && st !== 'Published') return x + ': not published yet (' + st + ')'; return g ? x + ': ' + g.t + '/100, grade ' + g.g + (g.pass ? '' : ' (fail)') : x + ': not entered yet'; }).join('\n');
@@ -429,7 +430,22 @@ const HOW = [
  [/(forgot|reset|change).*(password)|password/, () => 'I cannot share or change passwords. The Principal, HOD and Staff passwords are given privately by the project owner. Students sign in with their register number and their name.'],
  [/(log ?out|sign ?out|log ?in|sign ?in)/, () => 'Use the **Logout** button at the bottom of the left menu. To sign in, pick your role, then enter your username and password.'],
 ];
+function publicAnswer(raw) {
+ const q = raw.toLowerCase();
+ if (/^(hi|hello|hey|hai|vanakkam)\b/.test(q)) return 'Hello! I am CampusAI. Ask me about the departments, the fees, the facilities or how to log in.';
+ if (/^(help|what can you do)|what can you/.test(q)) return 'Before you log in I can tell you:\n• the departments\n• the fee structure\n• hostel, transport and library facilities\n• how to log in\nAfter you log in I can also answer questions about your own details.';
+ if (/department|course|branch|programme|program/.test(q)) return 'Departments:\n' + DEPTS.map((d) => '• ' + d + ': ' + DNAME[d]).join('\n');
+ if (/fee|fees|tuition|mess|cost|how much/.test(q)) return 'The fee per student is ' + money(45000) + ': ' + FEEHEAD.map((f) => f[0] + ' ' + money(f[1])).join(', ') + '.';
+ if (/hostel|room|accommodation/.test(q)) return 'The college has a hostel with Block A and Block B. The Principal allots rooms.';
+ if (/bus|transport|route/.test(q)) return 'College transport runs on three routes: ' + D.routes.map((r) => r[0]).join(', ') + '.';
+ if (/library|book/.test(q)) return 'The library lends up to 2 books per student. Titles include ' + D.books.map((b) => b[0]).join(', ') + '.';
+ if (/password|forgot|reset/.test(q)) return 'I cannot share or change passwords. Staff passwords are given privately by the project owner. Students sign in with their register number and their name.';
+ if (/log ?in|sign ?in|how.*(enter|access|open)|username/.test(q)) return 'Pick your role (Principal, HOD, Staff or Student), then enter your username and password. Students use their register number as the username and their name as the password.';
+ if (/college|portal|about|name/.test(q)) return 'This is the ' + D.settings.college + ' for the year ' + D.settings.year + ', with departments ' + DEPTS.join(', ') + '.';
+ return null;
+}
 function localAnswer(raw) {
+ if (!U.logged) return publicAnswer(raw);
  const q = raw.toLowerCase().trim(), isS = U.role === 'student', S = (() => { const m = raw.match(/\b(1\d{3})\b/); if (m) return stu(m[1]) || undefined; const n = norm(raw); return D.students.find((s) => n.includes(norm(s.name))); })();
  const has = (re) => re.test(q), sc = scopeList();
  if (!q) return null;
@@ -483,20 +499,20 @@ function chatContext() {
 }
 const MORE = 'I could not find that in the college data. Try asking about ';
 const chatBot = (t) => { CHAT.msgs.push({ b: 1, t }); };
-function chatGreet() { chatBot('Hi ' + firstName() + '! I am **CampusAI**, your college assistant. ' + (U.role === 'student' ? 'Ask me about your fees, marks, attendance, hostel, transport or library books.' : 'Ask me about fees, marks, attendance, toppers, students, hostel, transport or library.')); }
+function chatGreet() { chatBot('Hi ' + firstName() + '! I am **CampusAI**, your college assistant. ' + (!U.logged ? 'Ask me a question about the departments, fees, facilities or how to log in.' : U.role === 'student' ? 'Ask me about your fees, marks, attendance, hostel, transport or library books.' : 'Ask me about fees, marks, attendance, toppers, students, hostel, transport or library.')); }
 function chatAsk(t) {
  t = String(t).trim(); if (!t || CHAT.busy) return;
  CHAT.msgs.push({ t });
  const a = localAnswer(t);
  if (a) { chatBot(a); return; }
- if (!sampler) { chatBot(MORE + (U.role === 'student' ? 'your fees, marks, attendance or facilities.' : 'fees, marks, attendance, toppers, hostel, transport or library.')); return; }
+ if (!sampler || !U.logged) { chatBot(!U.logged ? 'I can answer questions about the departments, fees, facilities and how to log in. Log in to ask about your own details.' : MORE + (U.role === 'student' ? 'your fees, marks, attendance or facilities.' : 'fees, marks, attendance, toppers, hostel, transport or library.')); return; }
  CHAT.busy = true;
  const prompt = 'You are CampusAI, the assistant of a college management portal. Answer the question in at most 4 short sentences using ONLY the data below. The viewer is a ' + ROLES[U.role] + ' and may see only this data. If the answer is not in the data or is private to someone else, say you cannot share it and suggest what you can answer. Never invent numbers. Data: ' + chatContext() + '\nQuestion: ' + t;
  Promise.resolve().then(() => sampler(prompt, { modelTier: 'quick', cache: false })).then((r) => chatBot(String((r && r.text) || '').slice(0, 900) || MORE + 'fees, marks or attendance.')).catch(() => chatBot(MORE + 'fees, marks, attendance or facilities.')).then(() => { CHAT.busy = false; render(); });
 }
 const CHIPS = { student: ['My fees', 'My marks', 'My attendance', 'My hostel and transport'], staff: ['Low attendance', 'Marks status', 'Toppers', 'How to mark attendance'], hod: ['Fees pending', 'Toppers', 'Low attendance', 'Marks status'], principal: ['Fees collected today', 'Who has pending fees', 'Toppers', 'Hostel count', 'Low attendance'] };
 const chatRich = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-const chatUI = () => !U.logged ? '' : !CHAT.open ? `<button type="button" class="chatfab" data-act="chatToggle" aria-label="Open the AI College Chatbot">${icon('spark', 26)}<i>AI</i></button>` : `<section class="chat" aria-label="AI College Chatbot"><header><span class="botav">${icon('spark', 20)}</span><div><strong>CampusAI</strong><small>Intelligent College Chatbot</small></div><button type="button" data-act="chatClear" aria-label="Clear chat" title="Clear chat">${icon('refresh', 18)}</button><button type="button" data-act="chatToggle" aria-label="Close chat">&times;</button></header><div class="log" id="chatlog" aria-live="polite">${CHAT.msgs.map((m) => `<div class="m ${m.b ? 'bot' : 'me'}">${chatRich(m.t)}</div>`).join('')}${CHAT.busy ? '<div class="m bot typing" aria-label="Typing"><i></i><i></i><i></i></div>' : ''}</div><div class="chips">${CHIPS[U.role].map((c) => `<button type="button" data-act="chatQ" data-arg="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="send"><input id="chat-in" data-ui="chatText" value="${esc(U.chatText || '')}" placeholder="Ask about fees, marks, attendance..." aria-label="Message" autocomplete="off"><button type="button" class="btn" data-act="chatSend">Send</button></div></section>`;
+const chatUI = () => !CHAT.open ? `<button type="button" class="chatfab" data-act="chatToggle" aria-label="Open the AI College Chatbot">${icon('spark', 22)}<span>Ask a question</span><i>AI</i></button>` : `<section class="chat" aria-label="AI College Chatbot"><header><span class="botav">${icon('spark', 20)}</span><div><strong>CampusAI</strong><small>Intelligent College Chatbot</small></div><button type="button" data-act="chatClear" aria-label="Clear chat" title="Clear chat">${icon('refresh', 18)}</button><button type="button" data-act="chatToggle" aria-label="Close chat">&times;</button></header><div class="log" id="chatlog" aria-live="polite">${CHAT.msgs.map((m) => `<div class="m ${m.b ? 'bot' : 'me'}">${chatRich(m.t)}</div>`).join('')}${CHAT.busy ? '<div class="m bot typing" aria-label="Typing"><i></i><i></i><i></i></div>' : ''}</div><div class="chips">${(U.logged ? CHIPS[U.role] : guestChips).map((c) => `<button type="button" data-act="chatQ" data-arg="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="send"><input id="chat-in" data-ui="chatText" value="${esc(U.chatText || '')}" placeholder="${U.logged ? 'Ask about fees, marks, attendance...' : 'Type your question...'}" aria-label="Message" autocomplete="off"><button type="button" class="btn" data-act="chatSend">Send</button></div></section>`;
 function render() {
  const a = document.activeElement, id = a && a.id, pos = id && typeof a.selectionStart === 'number' ? a.selectionStart : null;
  const sc = {}; root.querySelectorAll('.scroll,.nav').forEach((n) => { sc[n.id] = n.scrollLeft; });
@@ -539,7 +555,7 @@ const A = {
  role(r) { U.role = r; },
  show() { U.show = !U.show; },
  forgot() { toast('Ask the project owner for your demo password.'); },
- chatToggle() { CHAT.open = !CHAT.open; if (CHAT.open && !CHAT.msgs.length) chatGreet(); },
+ chatToggle() { if (CHAT.open === false && CHAT.msgs.length && CHAT.guest !== !U.logged) CHAT.msgs = []; CHAT.guest = !U.logged; CHAT.open = !CHAT.open; if (CHAT.open && !CHAT.msgs.length) chatGreet(); },
  chatClear() { CHAT.msgs = []; chatGreet(); },
  chatQ(t) { chatAsk(t); },
  chatSend() { const t = U.chatText || ''; U.chatText = ''; chatAsk(t); },
@@ -589,7 +605,7 @@ const A = {
 };
 root.addEventListener('click', (e) => { const b = e.target.closest('[data-act]'); if (!b) return; A[b.dataset.act](b.dataset.arg); render(); });
 const HASH = {"principal": "17dea6b212577864593a33ac94afdc25c09b2f833d67634d23044636a91db219", "hod": "7626fc6d267ec8eababbd4aec0e6e8377f74ee0c7db23f2e5c53b6fc151afa9e", "staff": "130c7a6f163302193eb20c4f38e5e02b82bbb99284bb5b09a77e88a4b6b46efc", "student": "703b0a3d6ad75b649a28adde7d83c6251da457549263bc7ff45ec709b0a8448b"};
-root.addEventListener('submit', async (e) => { e.preventDefault(); const role = U.role; let ok = false; try { const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(U.pass || '')); if (role === 'student') { const found = D.students.find((x) => norm(x.id) === norm(U.user) || norm(x.name) === norm(U.user)); ok = !!found && (norm(U.pass) === norm(found.name) || U.pass === '1234'); if (ok) U.sid = found.id; } else ok = U.user.trim().toLowerCase() === USERS[role].toLowerCase() && Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('') === HASH[role]; } catch (x) {} if (!ok || role !== U.role) { toast('Wrong username or password for ' + ROLES[U.role] + '.'); render(); return; } try { if (U.rem) localStorage.setItem('cms-remember', U.role); else localStorage.removeItem('cms-remember'); } catch (x) {} U.pass = ''; U.show = false; U.modal = null; U.logged = true; U.dept = 'All'; U.toast = ''; go('dash'); });
+root.addEventListener('submit', async (e) => { e.preventDefault(); const role = U.role; let ok = false; try { const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(U.pass || '')); if (role === 'student') { const found = D.students.find((x) => norm(x.id) === norm(U.user) || norm(x.name) === norm(U.user)); ok = !!found && (norm(U.pass) === norm(found.name) || U.pass === '1234'); if (ok) U.sid = found.id; } else ok = U.user.trim().toLowerCase() === USERS[role].toLowerCase() && Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, '0')).join('') === HASH[role]; } catch (x) {} if (!ok || role !== U.role) { toast('Wrong username or password for ' + ROLES[U.role] + '.'); render(); return; } try { if (U.rem) localStorage.setItem('cms-remember', U.role); else localStorage.removeItem('cms-remember'); } catch (x) {} U.pass = ''; U.show = false; U.modal = null; CHAT.msgs = []; CHAT.open = false; U.logged = true; U.dept = 'All'; U.toast = ''; go('dash'); });
 root.addEventListener('input', (e) => { const d = e.target.dataset, v = e.target.value; if (d.set === 'q') { U.q = v; U.pg = {}; render(); } else if (d.form) U.form[d.form] = v; else if (d.cfg) D.settings[d.cfg] = v; else if (d.ui) { U[d.ui] = v; if (d.ui === 'attDate') render(); } });
 root.addEventListener('change', (e) => { const d = e.target.dataset; if (d.rem !== undefined) { U.rem = e.target.checked; return; } if (d.set && d.set !== 'q') { U[d.set] = e.target.value; U.pg = {}; render(); } else if (d.check) { U.sel[d.check] = e.target.checked; U.confirm = false; render(); } else if (U.modal === 'marks' && d.form === 'id') { U.form = marksForm(e.target.value); render(); } else if (d.cfg) save(); });
 root.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.dataset.top !== undefined) { const q = e.target.value; go('students'); U.q = q; render(); } if (e.key === 'Enter' && e.target.id === 'chat-in') { A.chatSend(); render(); } if (e.key === 'Escape' && U.modal) { U.modal = null; render(); } });
