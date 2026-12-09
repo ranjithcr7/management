@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>img{max-width:100%}body{margin:0}</style>
 <title>College Fees and Marks</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: split login card; icon sidebar, white top bar, card grid. Single light theme from the user's reference. */
 :root{color-scheme:light;--navy:#0a2a6b;--navy2:#123c94;--blue:#1766e8;--soft:#eaf1fe;--bg:#f4f7fd;--ink:#101b36;--mut:#5b6784;--line:#e1e8f5;--white:#fff;--green:#128a45;--greenbg:#e0f6e8;--orange:#b86200;--orangebg:#fff0d9;--red:#c42b22;--redbg:#fde5e3;--teal:#0f9fa8}
@@ -194,6 +194,94 @@ main>.head h2::after{content:"";display:block;width:64px;height:3px;margin-top:6
 @media(max-width:520px){.chat{right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:calc(100vw - 16px);height:calc(100vh - 80px)}}
 
 
+/* ===== Modern light dashboard (final layer) ===== */
+:root{--navy:#0f172a;--navy2:#1e293b;--blue:#2563eb;--soft:#eef3ff;--bg:#f4f6fb;--ink:#0f172a;--mut:#64748b;--line:#e6ebf4;--gold:#3b82f6;--goldlt:#dbeafe;--green:#15803d;--greenbg:#dcfce7;--orange:#c2410c;--orangebg:#ffedd5;--red:#b91c1c;--redbg:#fee2e2;--violet:#6d28d9;--violetbg:#ede9fe}
+body{font:13.5px Inter,Poppins,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand,.stat b,main>.head h2{font-family:Inter,Poppins,system-ui,sans-serif;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:700;color:var(--ink)}
+main>.head h2::after{display:none}
+.blue,.pill.blue{color:#1d4ed8}.bblue{background:#e0e9ff}
+/* layout: top bar, then horizontal menu, then content */
+.app{flex-direction:column;min-height:100vh}
+.wrap{display:contents}
+.bar{order:0;position:sticky;top:0;z-index:12;background:#ffffffee;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:none;padding:10px 28px;gap:16px}
+.brand{font-weight:700;font-size:16px;color:var(--ink)}
+.bar input{background:#f1f5fb;border:1px solid transparent;border-radius:99px;height:40px;padding:0 18px}.bar input:focus{background:#fff;border-color:#93b4fb;outline:0;box-shadow:0 0 0 4px #2563eb1f}
+.bell{border-radius:50%;width:40px;height:40px;background:#f1f5fb}.bell i{background:#ef4444}
+.av{background:linear-gradient(135deg,#3b82f6,#6366f1);color:#fff;border:0}
+.side{order:1;flex:none;flex-direction:row;align-items:center;gap:0;padding:8px 28px;background:#fff;border-right:0;border-bottom:1px solid var(--line);box-shadow:0 6px 18px #0f172a0a;overflow-x:auto}
+.logo{display:none}
+.nav{flex-direction:row;gap:4px;flex:1;overflow-x:auto;scrollbar-width:thin}
+.nav button{flex:none;flex-direction:row;gap:8px;min-height:42px;padding:0 15px;border-radius:11px;font-size:13px;font-weight:500;color:#475569;white-space:nowrap}
+.nav button:hover{background:#f1f5fb;color:var(--ink)}
+.nav button.on{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;font-weight:600;box-shadow:0 6px 16px #2563eb40}
+.nav button:last-child{margin-left:auto;color:#b91c1c}.nav button:last-child:hover{background:var(--redbg)}
+main{order:2;width:100%;max-width:1320px;margin:0 auto;padding:26px 28px 90px;gap:20px}
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px #0f172a08,0 10px 30px #0f172a0d;padding:20px}
+.stat{border-top:0;position:relative;overflow:hidden}
+.stats .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px #2563eb1f}
+.stat b{font-size:28px;font-weight:700}
+.ico{border-radius:14px;width:46px;height:46px}
+.bgreen{background:var(--greenbg)}.borange{background:var(--orangebg)}.bred{background:var(--redbg)}
+/* tables */
+th{background:#f6f8fc;color:#475569;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+th,td{padding:12px 14px;border-bottom:1px solid #edf1f8}
+tbody tr:hover td{background:#fafcff}
+.scroll{border-radius:12px}
+.pill{font-weight:600}
+/* buttons and inputs */
+.btn{background:linear-gradient(135deg,#2563eb,#4f46e5);border:0;color:#fff;border-radius:11px;font-weight:600;letter-spacing:0;min-height:38px;box-shadow:0 6px 16px #2563eb33}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 10px 22px #2563eb44}
+.btn.soft{background:#eef3ff;color:#1d4ed8;border:1px solid #cddcfd;box-shadow:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid #d8e0ee;box-shadow:none}
+.btn.teal{background:#0e7490;border:0;color:#fff}.btn.green{background:#16a34a;border:0;color:#fff}
+.btn.red{background:var(--redbg);color:#991b1b;border:1px solid #fecaca;box-shadow:none}
+.link{color:#2563eb}
+input,select{border:1px solid #d8e0ee;border-radius:11px;height:42px;background:#fff}
+input:focus,select:focus{outline:0;border-color:#6d9bf7;box-shadow:0 0 0 4px #2563eb1f}
+:focus-visible{outline:3px solid #93b4fb}
+.tabs{border-bottom:1px solid var(--line)}
+.tabs button{border-radius:10px 10px 0 0;color:#475569}.tabs button.on{color:#1d4ed8;border-color:#2563eb;background:#eef3ff}
+.modal{background:#fff;border:0;border-radius:20px;box-shadow:0 30px 80px #0f172a55}
+.veil{background:#0f172a99;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.doc{border:2px solid #cbd5e1;border-radius:14px}.doc th,.doc td{border-color:#d9e1ef}
+.toast{background:#0f172a;border:0;color:#fff;border-radius:12px}
+.alert{border-radius:14px}.stamp{border-radius:12px}
+.settings>.card:first-child .side2.on{background:#eef3ff;color:#1d4ed8}
+/* login: keep the campus photo, light frosted card */
+.pane .lcard{background:#ffffffeb;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid #ffffffcc;border-radius:24px;box-shadow:0 40px 90px #0f172a80}
+.pane>.title{font-family:Inter,sans-serif;font-weight:700;letter-spacing:-.01em;color:#fff}
+.pane>.welcome{font-family:Inter,sans-serif;font-weight:500;letter-spacing:.2em;font-size:12px;color:#dbeafe}
+.pane .lform h2{font-family:Inter,sans-serif;font-weight:700;color:#0f172a;font-size:22px}
+.pane .lform h3{color:#64748b;letter-spacing:.12em}
+.tiles button{border:1px solid #d8e0ee;background:#fff;color:#334155;border-radius:14px;font-weight:500}
+.tiles button:hover{border-color:#93b4fb;background:#f5f8ff}
+.tiles button[aria-pressed=true]{background:linear-gradient(135deg,#2563eb,#4f46e5);border:1px solid #2563eb;color:#fff;box-shadow:0 10px 22px #2563eb55}
+.pane .field{background:#f6f8fc;border:1px solid #d8e0ee;color:#0f172a;border-radius:14px}.pane .field:focus-within{border-color:#6d9bf7;box-shadow:0 0 0 4px #2563eb1f}
+.pane .lform .field input{color:#0f172a;background:none;border:0;box-shadow:none}.pane .lform input::placeholder{color:#94a3b8}
+.pane .field>svg,.pane .eye{color:#64748b}
+.lform button[type=submit]{height:48px;text-transform:none;letter-spacing:.02em;font-size:15px;background:linear-gradient(135deg,#2563eb,#4f46e5);background-size:100% 100%;animation:none;color:#fff}
+.pane .lform .link{color:#2563eb;text-decoration:none;font-weight:500;align-self:center}
+.pane .demo{background:#0f172ab3;color:#e2e8f0}
+.pane .lcard .demo{border-radius:0 0 24px 24px}
+/* chatbot */
+.chatfab{background:linear-gradient(135deg,#2563eb,#4f46e5);border:0;color:#fff;box-shadow:0 14px 34px #2563eb66}
+.chatfab i{background:#fff;color:#2563eb}
+.chat{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px #0f172a55}
+.chat>header{background:linear-gradient(135deg,#2563eb,#4f46e5)}.chat>header strong{color:#fff;font-family:Inter,sans-serif}.chat>header small{color:#dbeafe}.chat>header button{color:#fff}
+.botav{background:#fff;color:#2563eb}
+.chat .log{background:#f4f6fb}
+.chat .m.me{background:linear-gradient(135deg,#2563eb,#4f46e5)}
+.chat .chips,.chat .send{background:#fff}
+.chat .chips button{background:#eef3ff;color:#1d4ed8;border-color:#cddcfd}.chat .chips button:hover{background:#dde8ff}
+.typing i{background:#2563eb}
+@media(min-width:761px){.side{overflow:visible}.nav{flex-wrap:wrap;overflow:visible}}
+.pane .lform button[type=submit]{background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;border:0;box-shadow:0 10px 24px #2563eb55}
+@media(max-width:760px){
+ .bar{padding:10px 16px}.side{padding:6px 12px}main{padding:18px 16px 90px}
+ .nav button:last-child{margin-left:0}
+}
 </style>
 </head>
 <body>
