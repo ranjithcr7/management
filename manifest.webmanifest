@@ -1,6 +1,6 @@
 {
-  "name": "College Management Portal",
-  "short_name": "College Portal",
+  "name": "Praveen's College Management Portal",
+  "short_name": "Praveen's Portal",
   "description": "Free, open-source college fees, marks and attendance app (student demo project).",
   "start_url": "./",
   "scope": "./",

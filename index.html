@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>img{max-width:100%}body{margin:0}</style>
-<title>College Fees and Marks</title>
+<title>Praveen's College Management Portal</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: split login card; icon sidebar, white top bar, card grid. Single light theme from the user's reference. */
@@ -231,14 +231,15 @@ function seed() {
  const status = {}; DEPTS.forEach((d) => SUB.forEach((x) => { status[d + x] = 'Published'; })); status.CSEPhysics = 'Submitted'; status.CSEChemistry = 'Draft';
  return { students, payments, status, attLog: {},
   notices: [{ to: 'all', kind: 'red', title: 'Fee payment due', body: 'Last date is 15-12-2026' }, { to: 'all', kind: 'blue', title: 'New exam results', body: 'Maths results published' }, { to: 'all', kind: 'orange', title: 'System maintenance', body: 'Sunday 10 AM' }, { to: 'hod', kind: 'blue', title: 'Marks waiting for approval', body: 'CSE Physics was submitted' }, { to: 'staff', kind: 'orange', title: 'Enter Chemistry marks', body: 'Submit CSE Chemistry marks to the HOD' }],
-  settings: { college: 'College Management Portal', year: '2026 - 2027', fine: '500', due: '15-12-2026', pass: '50', notify: 'On' },
+  settings: { college: 'Praveen\'s College Management Portal', year: '2026 - 2027', fine: '500', due: '15-12-2026', pass: '50', notify: 'On' },
   books: [['Data Science', 'John Doe', 40], ['Machine Learning', 'Jane Smith', 40], ['Python Programming', 'Alex Brown', 40]].map((b) => [b[0], b[1], b[2] - students.filter((x) => x.books.includes(b[0])).length]),
   routes: [['City Route','TN-00-AB-1234','Driver A','Active'],['College Route','TN-00-CD-5678','Driver B','Active'],['Station Route','TN-00-EF-9012','Driver C','Active']] };
 }
 const KEYS = Object.keys(seed()), STORE = 'cms-data-v8';
 let D = seed();
 try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && KEYS.every((k) => s[k]) && Array.isArray(s.students)) D = s; } catch (e) {}
-if (D.settings.college === 'Bright ' + 'Future University') D.settings.college = 'College Management Portal';
+if (D.settings.college === 'Bright ' + 'Future University') D.settings.college = 'Praveen\'s College Management Portal';
+if (D.settings.college === 'College Management Portal') D.settings.college = 'Praveen\'s College Management Portal';
 const U = { pg: {}, logged: false, role: 'student', page: 'dash', user: '', dept: 'All', q: '', modal: null, form: {}, sel: {}, toast: '', tab: 'Fees', ptab: 'Overview', stab: 'Fee Settings', sub: 'Chemistry', view: '', month: 'Nov', attDate: new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10), abFor: '', ab: {} };
 let downloads = null, timer;
 const root = document.getElementById('root');

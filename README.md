@@ -1,4 +1,4 @@
-# College Fees and Marks Management System
+# Praveen's College Management Portal
 
 A demo website for managing college fees and student marks, with separate logins for the **Principal, HOD, Staff and Student**. The college name, people and figures are sample data.
 
