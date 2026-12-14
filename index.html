@@ -195,6 +195,11 @@ main>.head h2::after{content:"";display:block;width:64px;height:3px;margin-top:6
 
 
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f1b3d">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <div id="root"></div>
@@ -615,5 +620,6 @@ if (window.claude && window.claude.use) window.claude.use('downloads').then((d) 
 if (window.claude && window.claude.use) window.claude.use('sample').then((x) => { sampler = x; }).catch(() => {});
 })();
 </script>
+<script>if("serviceWorker"in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body>
 </html>

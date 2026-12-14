@@ -134,3 +134,17 @@ This is a front-end demo. **Do not enter real student or payment data.**
 - Secure login with hashed passwords and role checks on the server
 - A payment gateway
 - Email or SMS reminders
+
+## Install it as an app (free)
+
+This website is also a Progressive Web App, so it installs like a normal app and works offline after the first visit.
+
+- **Android (Chrome):** open the live site, tap the menu, then **Install app** (or **Add to Home screen**).
+- **iPhone (Safari):** open the live site, tap **Share**, then **Add to Home Screen**.
+- **Windows, Mac or Linux (Chrome or Edge):** click the install icon at the right of the address bar.
+
+Want an Android APK file? Paste the live link into the free [PWABuilder](https://www.pwabuilder.com) site and download the Android package.
+
+## Open source
+
+Free to use, copy and change under the [MIT License](LICENSE). Everything is in this repository: `index.html` (the whole app), `manifest.webmanifest` and `sw.js` (the app install and offline files) and `icons/`. This is a student demo project with sample data and is not an official college website.
